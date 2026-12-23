@@ -143,25 +143,30 @@ Outputs are saved to `runs/<experiment.name>/eval/`:
 
 ## 5. Evaluation Results
 
-Results for `yolo11n_fast` (`configs/experiments/yolo11n_fast.yaml`) evaluated on the `val` split (30 images, 813 instances, `imgsz=640`):
+Evaluated on the `val` split (30 images, 813 instances):
 
-### Overall Metrics
+### Overall Comparison
 
-| Metric | Score |
-| --- | ---: |
-| **mAP@50** | 0.8215 |
-| **mAP@50-95** | 0.6459 |
-| **Precision** | 0.8868 |
-| **Recall** | 0.8247 |
-| **F1** | 0.8546 |
+| Experiment | Config | mAP@50 | mAP@50-95 | Precision | Recall | F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `yolo11n_fast` | `configs/experiments/yolo11n_fast.yaml` | 0.8215 | 0.6459 | 0.8868 | 0.8247 | 0.8546 |
+| `yolo11s_accurate` | `configs/experiments/yolo11s_accurate.yaml` | 0.8814 | 0.7457 | 0.9169 | 0.8546 | 0.8846 |
 
-### Per-Class Breakdown
+### Per-Class Breakdown (`yolo11n_fast`)
 
 | Class | Images | Instances | AP@50 | AP@50-95 | Precision | Recall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `person` | 29 | 591 | 0.9117 | 0.7076 | 0.9398 | 0.8985 |
 | `luggage` | 29 | 202 | 0.6509 | 0.4668 | 0.8634 | 0.6256 |
 | `unattended_luggage` | 18 | 20 | 0.9020 | 0.7633 | 0.8572 | 0.9500 |
+
+### Per-Class Breakdown (`yolo11s_accurate`)
+
+| Class | Images | Instances | AP@50 | AP@50-95 | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `person` | 29 | 591 | 0.9664 | 0.8008 | 0.9772 | 0.9415 |
+| `luggage` | 29 | 202 | 0.6896 | 0.5450 | 0.8830 | 0.6722 |
+| `unattended_luggage` | 18 | 20 | 0.9881 | 0.8912 | 0.8906 | 0.9500 |
 
 ---
 
