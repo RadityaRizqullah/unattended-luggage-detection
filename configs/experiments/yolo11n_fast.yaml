@@ -1,0 +1,13 @@
+# Fast lightweight experiment tuned for 4GB VRAM GPUs (e.g. GTX 1650)
+experiment:
+  name: "yolo11n_fast"
+
+model:
+  architecture: "yolo11n.pt"
+
+training:
+  epochs: 30
+  batch_size: 8
+  imgsz: 640
+  lr0: 0.01
+  patience: 10

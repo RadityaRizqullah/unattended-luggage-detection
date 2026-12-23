@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unattended-luggage-detection"
+version = "0.1.0"
+description = "Config-driven Unattended Luggage Detection System using Ultralytics YOLO/RT-DETR and Streamlit"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ultralytics>=8.3.0",
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
+    "omegaconf>=2.3.0",
+    "pyyaml>=6.0",
+    "opencv-python>=4.9.0",
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "matplotlib>=3.8.0",
+    "streamlit>=1.36.0",
+    "kagglehub>=0.3.0",
+    "lapx>=0.5.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

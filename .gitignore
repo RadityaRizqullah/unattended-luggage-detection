@@ -1,0 +1,28 @@
+# Python & environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Data, weights, and experiment outputs
+data/
+runs/
+weights/
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.avi
+
+# Kaggle credentials
+kaggle.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+AGENTS.md

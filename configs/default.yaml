@@ -1,0 +1,75 @@
+experiment:
+  name: "baseline_yolo11n"
+  seed: 42
+  deterministic: true
+  output_dir: "runs"
+
+dataset:
+  kaggle_handle: "simuletic/airport-cctv-unattended-luggage-dataset"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  yaml_path: "data/processed/dataset.yaml"
+  classes:
+    - "person"
+    - "luggage"
+    - "unattended_luggage"
+  split_ratios:
+    train: 0.75
+    val: 0.15
+    test: 0.10
+
+model:
+  # Supported Ultralytics models: yolo11n.pt, yolo11s.pt, yolov8n.pt, yolov8s.pt, rtdetr-l.pt, etc.
+  architecture: "yolo11n.pt"
+  pretrained: true
+
+training:
+  epochs: 50
+  batch_size: 8
+  imgsz: 640
+  device: "auto" # "auto", "0", "cpu", etc.
+  workers: 2
+  optimizer: "auto"
+  lr0: 0.01
+  lrf: 0.01
+  weight_decay: 0.0005
+  patience: 15
+  amp: true
+  cache: false
+  save_period: -1
+  augment:
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    mosaic: 1.0
+    mixup: 0.0
+
+evaluation:
+  split: "val" # "val" or "test"
+  conf_threshold: 0.25
+  iou_threshold: 0.60
+  imgsz: 640
+  plots: true
+
+inference:
+  weights: "" # Empty = auto-resolve latest best.pt from output_dir
+  conf_threshold: 0.30
+  iou_threshold: 0.45
+  imgsz: 640
+  max_det: 100
+  alert_class: "unattended_luggage"
+
+tracking:
+  enabled: true
+  tracker_type: "bytetrack.yaml"
+  min_persistence_frames: 10
+  min_persistence_seconds: 1.5
+  max_disappeared_frames: 15
+
+ui:
+  title: "Unattended Luggage Detection System"
+  max_video_frames: 0 # 0 means process full video

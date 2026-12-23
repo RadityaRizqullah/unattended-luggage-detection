@@ -1,0 +1,16 @@
+# Higher-capacity experiment with YOLO11s and larger image resolution
+experiment:
+  name: "yolo11s_accurate"
+
+model:
+  architecture: "yolo11s.pt"
+
+training:
+  epochs: 80
+  batch_size: 4
+  imgsz: 768
+  lr0: 0.008
+  patience: 20
+  augment:
+    mosaic: 0.8
+    mixup: 0.1

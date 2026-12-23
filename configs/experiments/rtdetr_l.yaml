@@ -1,0 +1,14 @@
+# Transformer-based detector experiment using Ultralytics RT-DETR-L
+experiment:
+  name: "rtdetr_l_experiment"
+
+model:
+  architecture: "rtdetr-l.pt"
+
+training:
+  epochs: 50
+  batch_size: 2
+  imgsz: 640
+  lr0: 0.0001
+  optimizer: "AdamW"
+  patience: 15
